@@ -9,15 +9,19 @@ tar -C "$T" -xJf "$PKG"
 sh "$(ls -d "$T"/RRStudioPro-*/)install.sh"
 B=/opt/RRStudioPro/bin
 echo "=== installed programs:"; ls "$B"
-MAIN=$(ls "$B" | grep -E '^rrstudiopro[0-9]+$' | head -n1); [ -n "$MAIN" ] || { echo "main program missing"; exit 1; }
+# main program keeps Ardour's internal folder name (ardour9); the tools carry the RR name
+MAIN=$(ls "$B" | grep -E '^(rrstudiopro|ardour)[0-9]+$' | head -n1); [ -n "$MAIN" ] || { echo "main program missing"; exit 1; }
+NEW=$(ls "$B" | grep -E -- '-new_empty_session$' | head -n1); EXP=$(ls "$B" | grep -E -- '-export$' | head -n1)
+[ -n "$NEW" ] && [ -n "$EXP" ] || { echo "session tools missing"; exit 1; }
 echo "=== version"; "$B/$MAIN" --version 2>&1 | tee "$T/ver.txt" || true
 grep -qi "rrstudiopro" "$T/ver.txt" || { echo "version text does not mention RR Studio Pro"; exit 1; }
-echo "=== new session"; "$B/$MAIN-new_empty_session" "$T/session" rrtest
+[ -x /usr/local/bin/rrstudiopro ] || { echo "rrstudiopro command not installed"; exit 1; }
+echo "=== new session"; "$B/$NEW" "$T/session" rrtest
 LUA=$(ls "$B" | grep -E -- '-lua$' | head -n1); [ -n "$LUA" ] || { echo "lua tool missing"; exit 1; }
 echo "=== headless session test ($LUA)"
 RR_SESSION_DIR="$T/session" "$B/$LUA" "$KIT/tests/smoke.lua" 2>&1 | tee "$T/lua.txt" || true
 grep -q "SMOKE OK" "$T/lua.txt" || { echo "headless session test failed"; exit 1; }
-echo "=== export"; "$B/$MAIN-export" -o "$T/out.wav" "$T/session" rrtest
+echo "=== export"; "$B/$EXP" -o "$T/out.wav" "$T/session" rrtest
 python3 - "$T/out.wav" <<'P'
 import sys, wave
 w = wave.open(sys.argv[1]); n = w.getnframes() / w.getframerate()
