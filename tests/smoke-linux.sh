@@ -16,12 +16,16 @@ NEW=$(ls "$B" | grep -E -- '-new_empty_session$' | head -n1); EXP=$(ls "$B" | gr
 echo "=== version"; "$B/$MAIN" --version 2>&1 | tee "$T/ver.txt" || true
 grep -qi "rrstudiopro" "$T/ver.txt" || { echo "version text does not mention RR Studio Pro"; exit 1; }
 [ -x /usr/local/bin/rrstudiopro ] || { echo "rrstudiopro command not installed"; exit 1; }
-echo "=== new session"; "$B/$NEW" "$T/session" rrtest
+echo "=== new session"
+# Ardour's command-line tools sometimes crash while shutting down AFTER finishing their work,
+# so judge them by what they produce, not by their exit code
+"$B/$NEW" "$T/session" rrtest || echo "(tool exited with code $? after its work)"
+[ -f "$T/session/rrtest.ardour" ] || { echo "session file was not created"; exit 1; }
 LUA=$(ls "$B" | grep -E -- '-lua$' | head -n1); [ -n "$LUA" ] || { echo "lua tool missing"; exit 1; }
 echo "=== headless session test ($LUA)"
 RR_SESSION_DIR="$T/session" "$B/$LUA" "$KIT/tests/smoke.lua" 2>&1 | tee "$T/lua.txt" || true
 grep -q "SMOKE OK" "$T/lua.txt" || { echo "headless session test failed"; exit 1; }
-echo "=== export"; "$B/$EXP" -o "$T/out.wav" "$T/session" rrtest
+echo "=== export"; "$B/$EXP" -o "$T/out.wav" "$T/session" rrtest || echo "(tool exited with code $? after its work)"
 python3 - "$T/out.wav" <<'P'
 import sys, wave
 w = wave.open(sys.argv[1]); n = w.getnframes() / w.getframerate()

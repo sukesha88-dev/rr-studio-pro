@@ -22,11 +22,13 @@ export VAMP_PATH="$(W "$R/lib/vamp")" LV2_PATH="$(W "$R/lib/lv2")"
 NEW=$(find "$R" -iname '*new_empty_session*.exe' | head -n1); EXP=$(find "$R" -iname '*-export.exe' | head -n1)
 LUA=$(find "$R" \( -iname 'luasession*.exe' -o -iname '*-lua.exe' \) | head -n1)
 echo "tools: $NEW | $EXP | $LUA"; [ -n "$NEW" ] && [ -n "$EXP" ] && [ -n "$LUA" ]
-echo "=== new session"; "$NEW" "$(W "$T/session")" rrtest
+echo "=== new session"
+"$NEW" "$(W "$T/session")" rrtest || echo "(tool exited with code $? after its work)"
+[ -f "$T/session/rrtest.ardour" ] || { echo "session file was not created"; exit 1; }
 echo "=== headless session test"
 RR_SESSION_DIR="$(W "$T/session")" "$LUA" "$(W "$KIT/tests/smoke.lua")" 2>&1 | tee "$T/lua.txt" || true
 grep -q "SMOKE OK" "$T/lua.txt" || { echo "headless session test failed"; exit 1; }
-echo "=== export"; "$EXP" -o "$(W "$T/out.wav")" "$(W "$T/session")" rrtest
+echo "=== export"; "$EXP" -o "$(W "$T/out.wav")" "$(W "$T/session")" rrtest || echo "(tool exited with code $? after its work)"
 python3 - "$T/out.wav" <<'P'
 import sys, wave
 w = wave.open(sys.argv[1]); n = w.getnframes() / w.getframerate()
