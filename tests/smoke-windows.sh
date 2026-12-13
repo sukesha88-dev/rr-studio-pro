@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# Installs the real Setup.exe silently on a Windows machine and checks the installed RR Studio Pro:
+# files, uninstall entry, sound library, then a headless session with built-in synth/effects and an export.
+# Run in an MSYS2 shell after scripts/build-windows.sh.
+set -euo pipefail
+KIT="$(cd "$(dirname "$0")/.." && pwd)"
+SETUP=$(ls "$KIT"/dist/RRStudioPro-*-w64-Setup.exe | head -n1)
+R=/c/RRSP; T=$(mktemp -d)
+echo "=== silent install of $(basename "$SETUP")"
+MSYS2_ARG_CONV_EXCL='*' "$SETUP" /S /D=C:\\RRSP
+for f in "RR Studio Pro.exe" "Uninstall RR Studio Pro.exe" "LICENSE.txt" "share/soundpack/indian/sitar.sfz" "share/soundpack/indian/indian_percussion.sfz"; do
+	[ -e "$R/$f" ] || { echo "missing after install: $f"; exit 1; }; echo "installed: $f"
+done
+MSYS2_ARG_CONV_EXCL='*' reg query "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\RRStudioPro" /v DisplayName
+echo "plug-ins in RR Studio Pro's own folder:"; ls "$R/lib/lv2" 2>/dev/null || true
+LIB=$(basename "$(find "$R/lib" -mindepth 1 -maxdepth 1 -type d -iregex '.*/[a-z]*[0-9]+' | head -n1)")
+W(){ cygpath -w "$1"; }
+export PATH="$R/bin:$R/lib/$LIB:$PATH"
+export ARDOUR_DATA_PATH="$(W "$R/share/$LIB")" ARDOUR_CONFIG_PATH="$(W "$R/etc/$LIB")"
+export ARDOUR_DLL_PATH="$(W "$R/bin");$(W "$R/lib/$LIB");$(W "$R/lib/$LIB/backends");$(W "$R/lib/$LIB/surfaces");$(W "$R/lib/$LIB/panners")"
+export VAMP_PATH="$(W "$R/lib/vamp")" LV2_PATH="$(W "$R/lib/lv2")"
+NEW=$(find "$R" -iname '*new_empty_session*.exe' | head -n1); EXP=$(find "$R" -iname '*-export.exe' | head -n1)
+LUA=$(find "$R" \( -iname 'luasession*.exe' -o -iname '*-lua.exe' \) | head -n1)
+echo "tools: $NEW | $EXP | $LUA"; [ -n "$NEW" ] && [ -n "$EXP" ] && [ -n "$LUA" ]
+echo "=== new session"; "$NEW" "$(W "$T/session")" rrtest
+echo "=== headless session test"
+RR_SESSION_DIR="$(W "$T/session")" "$LUA" "$(W "$KIT/tests/smoke.lua")" 2>&1 | tee "$T/lua.txt" || true
+grep -q "SMOKE OK" "$T/lua.txt" || { echo "headless session test failed"; exit 1; }
+echo "=== export"; "$EXP" -o "$(W "$T/out.wav")" "$(W "$T/session")" rrtest
+python3 - "$T/out.wav" <<'P'
+import sys, wave
+w = wave.open(sys.argv[1]); n = w.getnframes() / w.getframerate()
+print(f"export ok: {w.getnchannels()} ch, {w.getframerate()} Hz, {n:.1f} s"); assert w.getnchannels() == 2 and 1.5 < n < 3
+P
+echo "=== start the studio through the RR launcher (window cannot be seen on the build server)"
+"$R/RR Studio Pro.exe" & sleep 25
+if MSYS2_ARG_CONV_EXCL='*' tasklist /FI "IMAGENAME eq $LIB.exe" | grep -qi "$LIB.exe"; then
+	echo "launcher started $LIB.exe and it is still running after 25 s (all its DLLs load)"
+	MSYS2_ARG_CONV_EXCL='*' taskkill /F /IM "$LIB.exe" > /dev/null
+else
+	echo "!!! $LIB.exe is not running 25 s after the launcher started it"; exit 1
+fi
+echo "=== smoke test passed"

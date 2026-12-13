@@ -49,7 +49,7 @@ for c in "/c/Program Files (x86)/NSIS/makensis.exe" "/c/Program Files/NSIS/maken
 if [ -z "$MAKENSIS" ] && [ -x /c/ProgramData/chocolatey/bin/choco.exe ]; then /c/ProgramData/chocolatey/bin/choco.exe install nsis -y --no-progress > /dev/null; MAKENSIS="/c/Program Files (x86)/NSIS/makensis.exe"; fi
 [ -n "$MAKENSIS" ] || { echo "NSIS not found"; exit 1; }
 w(){ cygpath -w "$1"; }
-PACK=(); [ -d "$OUT/soundpack/vst3" ] && [ -n "$(ls -A "$OUT/soundpack/vst3")" ] && PACK=("-DPACKDIR=$(w "$OUT/soundpack")")
+PACK=(); [ -n "$(ls -A "$OUT/soundpack/vst3" "$OUT/soundpack/lv2" 2>/dev/null)" ] && PACK=("-DPACKDIR=$(w "$OUT/soundpack")")
 NV=$(echo "$ARDOUR_TAG" | awk -F. '{printf "%d.%d", $1, $2}')
 "$MAKENSIS" -V3 -DVERSION="$NV" -DSRCDIR="$(w "$DIST")" -DOUTFILE="$(w "$OUT")\\RRStudioPro-$VER-w64-Setup.exe" \
 	-DICON="$(w "$KIT/branding/RRStudioPro.ico")" -DLICENSEFILE="$(w "$DIST/LICENSE.txt")" "${PACK[@]}" "$(w "$KIT/installer/rrstudiopro.nsi")"

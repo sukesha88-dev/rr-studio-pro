@@ -70,6 +70,8 @@ jobs:
       - run: bash scripts/build-windows.sh
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Smoke test (silent install of Setup.exe, headless session, export, launcher)
+        run: bash tests/smoke-windows.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:

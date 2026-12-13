@@ -61,7 +61,9 @@ SectionEnd
 !ifdef PACKDIR
 Section "RR Sound Pack plugins (VST3: synths, sampler, pro EQ, reverb)" SecPack
   SetOutPath "$COMMONFILES64\VST3"
-  File /r "${PACKDIR}\vst3\*.*"
+  File /nonfatal /r "${PACKDIR}\vst3\*.*"
+  SetOutPath "$INSTDIR\lib\lv2"
+  File /nonfatal /r "${PACKDIR}\lv2\*.*"
 SectionEnd
 !endif
 
