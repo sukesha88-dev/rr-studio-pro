@@ -36,10 +36,11 @@ func main() {
 		}
 		env = append(env, k+"="+v)
 	}
+	// On Windows the studio finds share\, etc\ and lib\<lib>\ (engine, surfaces, panners) from its
+	// own install folder. ARDOUR_DLL_PATH is read as ONE folder, so it must not be a list.
 	set("PATH", bin+";"+l+";"+os.Getenv("PATH"))
-	set("ARDOUR_DATA_PATH", filepath.Join(root, "share", lib))
-	set("ARDOUR_CONFIG_PATH", filepath.Join(root, "etc", lib))
-	set("ARDOUR_DLL_PATH", strings.Join([]string{bin, l, filepath.Join(l, "backends"), filepath.Join(l, "surfaces"), filepath.Join(l, "panners")}, ";"))
+	set("ARDOUR_DLL_PATH", l)
+	set("ARDOUR_BACKEND_PATH", filepath.Join(l, "backends"))
 	set("VAMP_PATH", filepath.Join(root, "lib", "vamp"))
 	set("LV2_PATH", filepath.Join(root, "lib", "lv2")+";"+os.Getenv("LV2_PATH"))
 	cmd := exec.Command(exe, os.Args[1:]...)

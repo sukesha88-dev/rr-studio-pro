@@ -16,6 +16,7 @@ NEW=$(ls "$B" | grep -E -- '-new_empty_session$' | head -n1); EXP=$(ls "$B" | gr
 echo "=== version"; "$B/$MAIN" --version 2>&1 | tee "$T/ver.txt" || true
 grep -qi "rrstudiopro" "$T/ver.txt" || { echo "version text does not mention RR Studio Pro"; exit 1; }
 [ -x /usr/local/bin/rrstudiopro ] || { echo "rrstudiopro command not installed"; exit 1; }
+[ -f "/opt/RRStudioPro/share/soundpack/RR Sound Library.sf2" ] || { echo "RR Sound Library.sf2 not installed"; exit 1; }
 echo "=== new session"
 # Ardour's command-line tools sometimes crash while shutting down AFTER finishing their work,
 # so judge them by what they produce, not by their exit code

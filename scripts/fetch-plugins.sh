@@ -14,7 +14,6 @@ AUTH=()
 PLUGINS="
 Surge XT synthesizer#surge-synthesizer/releases-xt#win64.*pluginsonly.*\.zip$;win64.*\.zip$#GPL-3.0
 Dragonfly Reverb#michaelwillis/dragonfly-reverb#win64.*\.zip$;win.*\.zip$#GPL-3.0
-LSP Plugins (pro EQ, compressor, gate, limiter, analyser)#lsp-plugins/lsp-plugins#vst3.*win.*(x86_64|x64|64).*\.zip$;win.*(x86_64|x64|64).*vst3.*\.zip$;lv2.*win.*(x86_64|x64|64).*\.zip$;win.*(x86_64|x64|64).*\.zip$#LGPL-3.0
 sfizz sampler (plays the RR Sound Library)#sfztools/sfizz#win64.*\.zip$;win.*\.zip$#BSD-2-Clause
 Dexed FM synthesizer#asb2m10/dexed#win.*64.*\.zip$;win.*\.zip$;windows.*\.zip$#GPL-3.0
 "

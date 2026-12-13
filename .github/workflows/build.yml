@@ -20,6 +20,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: bash tests/verify-kit.sh
+      - name: Build "RR Sound Library.sf2" and play every instrument with FluidSynth
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fluidsynth > /dev/null
+          python3 scripts/sfz2sf2.py sounds/indian "sounds/RR Sound Library.sf2"
+          python3 tests/check-sf2.py "sounds/RR Sound Library.sf2" --play
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rr-sound-library-sf2
+          path: sounds/RR Sound Library.sf2
 
   linux:
     name: Linux x86_64
@@ -28,6 +37,10 @@ jobs:
     timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: rr-sound-library-sf2
+          path: sounds
       - run: sudo -E bash scripts/build-linux.sh
       - name: Smoke test (install, run headless, export)
         run: sudo -E bash tests/smoke-linux.sh
@@ -46,6 +59,10 @@ jobs:
         shell: msys2 {0}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: rr-sound-library-sf2
+          path: sounds
       - uses: msys2/setup-msys2@v2
         with:
           msystem: UCRT64

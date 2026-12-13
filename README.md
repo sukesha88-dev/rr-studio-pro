@@ -12,8 +12,8 @@ rebranded and set up to work like Studio One.
 | Editing | Split, trim, fades, crossfades, time-stretch, quantize, piano roll, step entry, markers, ranges |
 | Mixing | Mixer with plugin inserts, sends, buses, VCAs, full automation, sidechain |
 | Indian instruments | **RR Indian Sound Library**: sitar, veena, sarod, santoor, tanpura, tumbi, ektara, bansuri, shehnai, nadaswaram, harmonium, sarangi, plus an Indian percussion kit (tabla bols, dholak, mridangam, dhol, chende, ghatam, kanjira, manjira, ghungroo, taali). Load the `.sfz` files into the sfizz sampler |
-| Instruments | General MIDI synth (piano, strings, brass, drums…), ACE synth, AVL acoustic drum kits, setBfree organ; Sound Pack: Surge XT, Dexed, sfizz sampler |
-| Effects | EQ, compressor, gate, reverb, delay, limiter, tuner, **x42 Autotune**; Sound Pack: LSP pro EQ/compressor/analyser, Dragonfly Reverb |
+| Instruments | General MIDI synth (piano, strings, brass, drums…), ACE synth, AVL acoustic drum kits, setBfree organ; **RR Sound Library.sf2**: sitar, veena, sarod, santoor, tanpura, tumbi, ektara, bansuri, shehnai, nadaswaram, harmonium, sarangi, violin, cello, flute, choir + Indian percussion kit (plays in the built-in ACE Fluid Synth); Sound Pack: Surge XT, Dexed |
+| Effects | EQ, compressor, gate, reverb, delay, limiter, tuner, **x42 Autotune**; Sound Pack: Dragonfly Reverb (hall, room, plate, early reflections) |
 | Plugins | VST3, VST2, LV2 (and AU on Mac) |
 | Audio drivers | ASIO, WASAPI, JACK on Windows; ALSA, PulseAudio, JACK on Linux |
 | Mastering & export | Loudness analysis (EBU R128), normalise, export WAV, FLAC, MP3, OGG, stems |
@@ -80,3 +80,12 @@ Samples cover C2–C6 (one every 3 semitones). Each sampled note lasts about 3�
   The first run's log will confirm them. If a step fails, send Claude the log and it will fix the kit.
 - Mac: Ardour's Mac build needs Apple code-signing (a paid Apple developer account). It isn't
   automated yet.
+
+## Playing the Indian instruments
+1. Add a MIDI track and choose **ACE Fluid Synth** as its instrument.
+2. In the plug-in window, load `RR Sound Library.sf2` from the `share\soundpack` folder of RR Studio Pro
+   (Windows: `C:\Program Files\RR Studio Pro\share\soundpack`; Linux: `/opt/RRStudioPro/share/soundpack`).
+3. Pick the instrument by program number: 0 Sitar, 1 Veena, 2 Sarod, 3 Santoor, 4 Tanpura, 5 Tumbi,
+   6 Ektara, 7 Bansuri, 8 Shehnai, 9 Nadaswaram, 10 Harmonium, 11 Sarangi, 12 Violin, 13 Cello,
+   14 Flute, 15 Choir. The Indian percussion kit is bank 128, program 0 (notes 60–82: tabla, dholak,
+   mridangam, dhol, chende, ghatam, kanjira, manjira, ghungroo, taali).

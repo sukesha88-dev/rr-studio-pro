@@ -39,6 +39,7 @@ STAGE="$WORK/$PKG"; rm -rf "$STAGE"; mkdir -p "$STAGE"
 cp -a "$WORK/pkg/opt/$PROGRAM_NAME" "$STAGE/$PROGRAM_NAME"
 cp COPYING "$STAGE/COPYING"
 mkdir -p "$STAGE/$PROGRAM_NAME/share/soundpack" && cp -r "$KIT/sounds/indian" "$STAGE/$PROGRAM_NAME/share/soundpack/indian"
+[ -f "$KIT/sounds/RR Sound Library.sf2" ] && cp "$KIT/sounds/RR Sound Library.sf2" "$STAGE/$PROGRAM_NAME/share/soundpack/" || echo "!!! RR Sound Library.sf2 not found"
 cat > "$STAGE/install.sh" << 'EOF'
 #!/bin/sh
 # Installs RR Studio Pro into /opt and adds it to the applications menu

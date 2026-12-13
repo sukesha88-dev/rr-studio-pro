@@ -34,6 +34,7 @@ done
 echo "=== RR Sound Library + licences"
 mkdir -p "$DIST/share/soundpack"
 cp -r "$KIT/sounds/indian" "$DIST/share/soundpack/indian"
+[ -f "$KIT/sounds/RR Sound Library.sf2" ] && cp "$KIT/sounds/RR Sound Library.sf2" "$DIST/share/soundpack/" || echo "!!! RR Sound Library.sf2 not found"
 cp "$KIT/LICENSE" "$DIST/LICENSE.txt"; [ -f "$KIT/_build/src/COPYING" ] && cp "$KIT/_build/src/COPYING" "$DIST/COPYING.txt"
 echo "=== Launcher with RR icon"
 ( cd "$KIT/launcher" && python3 "$KIT/scripts/mkrsrc.py" "$KIT/branding/RRStudioPro.ico" "$ARDOUR_TAG.0.0" . \
