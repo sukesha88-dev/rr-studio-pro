@@ -8,7 +8,9 @@ WORK="${WORK:-$KIT/_build}"
 SRC="$WORK/src"; OUT="$KIT/dist"; mkdir -p "$WORK" "$OUT"
 
 echo "=== Installing build dependencies"
-sed -i 's/^Types: deb$/Types: deb deb-src/' /etc/apt/sources.list.d/ubuntu.sources 2>/dev/null || true
+# source packages are needed for "build-dep"; add them whatever format the machine uses
+. /etc/os-release
+printf 'deb-src http://archive.ubuntu.com/ubuntu %s main universe\ndeb-src http://archive.ubuntu.com/ubuntu %s-updates main universe\n' "$VERSION_CODENAME" "$VERSION_CODENAME" > /etc/apt/sources.list.d/rr-deb-src.list
 apt-get update -qq
 DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq ardour
 DEBIAN_FRONTEND=noninteractive apt-get install -y -qq git python3 libboost-dev libarchive-dev \

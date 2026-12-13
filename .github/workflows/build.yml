@@ -3,7 +3,12 @@ name: Build RR Studio Pro
 on:
   workflow_dispatch:          # "Run workflow" button on GitHub
   push:
+    branches: [main]          # every change pushed to main is built and tested
     tags: ['v*']              # tag a version (v1.0.0) to publish a release
+
+concurrency:                  # a newer push cancels the older, unfinished build
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: write
