@@ -42,7 +42,7 @@ VER=$(cd "$KIT/_build/src" 2>/dev/null && git describe --tags 2>/dev/null || ech
 echo "=== Portable zip"
 ( cd "$OUT" && rm -f "RRStudioPro-$VER-windows-x64-portable.zip" && zip -qr "RRStudioPro-$VER-windows-x64-portable.zip" RRStudioPro )
 echo "=== Sound Pack plugins"
-bash "$KIT/scripts/fetch-plugins.sh" "$OUT/soundpack" || true
+timeout 900 bash "$KIT/scripts/fetch-plugins.sh" "$OUT/soundpack" || echo "!!! Sound Pack incomplete (continuing without the missing plugins)"
 echo "=== Installer"
 MAKENSIS=$(command -v makensis || true)
 for c in "/c/Program Files (x86)/NSIS/makensis.exe" "/c/Program Files/NSIS/makensis.exe"; do [ -z "$MAKENSIS" ] && [ -x "$c" ] && MAKENSIS="$c"; done
