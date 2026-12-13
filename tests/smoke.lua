@@ -26,12 +26,13 @@ for _, n in ipairs ({"ACE EQ", "ACE Compressor", "ACE Reverb"}) do
 	assert (vocal:add_processor_by_index (p, -1, nil, true) == 0, "cannot insert " .. n)
 	print ("effect inserted: " .. n)
 end
-local routes = Session:get_routes ():size ()
-assert (routes >= 4, "expected master + 2 tracks, got " .. routes)
+for _, n in ipairs ({"RR Synth", "RR Vocal"}) do
+	assert (not Session:route_by_name (n):isnil (), "track not in session: " .. n)
+	print ("track ok: " .. n)
+end
 
 -- give the session a 2-second range so the export tool has something to render
 Session:set_session_extents (Temporal.timepos_t (0), Temporal.timepos_t (Session:nominal_sample_rate () * 2))
 Session:save_state ("", false, false, false, false, false)
-print ("routes: " .. routes)
 print ("SMOKE OK")
 close_session ()
