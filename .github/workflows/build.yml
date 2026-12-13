@@ -29,6 +29,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo -E bash scripts/build-linux.sh
+      - name: Smoke test (install, run headless, export)
+        run: sudo -E bash tests/smoke-linux.sh
       - uses: actions/upload-artifact@v4
         with:
           name: RRStudioPro-linux

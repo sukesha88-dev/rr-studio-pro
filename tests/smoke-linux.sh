@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Installs the built Linux package and checks that RR Studio Pro really runs (no screen needed):
+# version, headless session, built-in instruments/effects, tracks, save, export.
+set -euo pipefail
+KIT="$(cd "$(dirname "$0")/.." && pwd)"
+PKG=$(ls "$KIT"/dist/RRStudioPro-*-linux-x86_64.tar.xz | head -n1)
+T=$(mktemp -d)
+tar -C "$T" -xJf "$PKG"
+sh "$(ls -d "$T"/RRStudioPro-*/)install.sh"
+B=/opt/RRStudioPro/bin
+echo "=== installed programs:"; ls "$B"
+MAIN=$(ls "$B" | grep -E '^rrstudiopro[0-9]+$' | head -n1); [ -n "$MAIN" ] || { echo "main program missing"; exit 1; }
+echo "=== version"; "$B/$MAIN" --version 2>&1 | tee "$T/ver.txt" || true
+grep -qi "rrstudiopro" "$T/ver.txt" || { echo "version text does not mention RR Studio Pro"; exit 1; }
+echo "=== new session"; "$B/$MAIN-new_empty_session" "$T/session" rrtest
+LUA=$(ls "$B" | grep -E -- '-lua$' | head -n1); [ -n "$LUA" ] || { echo "lua tool missing"; exit 1; }
+echo "=== headless session test ($LUA)"
+RR_SESSION_DIR="$T/session" "$B/$LUA" "$KIT/tests/smoke.lua" 2>&1 | tee "$T/lua.txt" || true
+grep -q "SMOKE OK" "$T/lua.txt" || { echo "headless session test failed"; exit 1; }
+echo "=== export"; "$B/$MAIN-export" -o "$T/out.wav" "$T/session" rrtest
+python3 - "$T/out.wav" <<'P'
+import sys, wave
+w = wave.open(sys.argv[1]); n = w.getnframes() / w.getframerate()
+print(f"export ok: {w.getnchannels()} ch, {w.getframerate()} Hz, {n:.1f} s")
+assert w.getnchannels() == 2 and 1.5 < n < 3
+P
+echo "=== smoke test passed"
