@@ -18,6 +18,7 @@ W(){ cygpath -w "$1"; }
 export PATH="$R/bin:$R/lib/$LIB:$PATH"
 # same settings as the RR launcher: ARDOUR_DLL_PATH is ONE folder
 export ARDOUR_DLL_PATH="$(W "$R/lib/$LIB")" ARDOUR_BACKEND_PATH="$(W "$R/lib/$LIB/backends")"
+export ARDOUR_DATA_PATH="$(W "$R/share/$LIB")" ARDOUR_CONFIG_PATH="$(W "$R/etc/$LIB")"
 echo "engine modules:"; ls "$R/lib/$LIB/backends"
 export VAMP_PATH="$(W "$R/lib/vamp")" LV2_PATH="$(W "$R/lib/lv2")"
 NEW=$(find "$R" -iname '*new_empty_session*.exe' | head -n1); EXP=$(find "$R" -iname '*-export.exe' | head -n1)

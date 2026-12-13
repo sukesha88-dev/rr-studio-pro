@@ -40,6 +40,8 @@ func main() {
 	// own install folder. ARDOUR_DLL_PATH is read as ONE folder, so it must not be a list.
 	set("PATH", bin+";"+l+";"+os.Getenv("PATH"))
 	set("ARDOUR_DLL_PATH", l)
+	set("ARDOUR_DATA_PATH", filepath.Join(root, "share", lib))
+	set("ARDOUR_CONFIG_PATH", filepath.Join(root, "etc", lib))
 	set("ARDOUR_BACKEND_PATH", filepath.Join(l, "backends"))
 	set("VAMP_PATH", filepath.Join(root, "lib", "vamp"))
 	set("LV2_PATH", filepath.Join(root, "lib", "lv2")+";"+os.Getenv("LV2_PATH"))
