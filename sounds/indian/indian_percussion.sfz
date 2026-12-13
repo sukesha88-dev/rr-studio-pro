@@ -1,0 +1,26 @@
+// Indian percussion kit - RR Studio Pro Indian Sound Library
+// Notes: 60=Tabla Dha, 61=Tabla Dhin, 62=Tabla Na, 63=Tabla Tin, 64=Tabla Tun, 65=Tabla Te, 66=Tabla Ge, 67=Tabla Ge slide, 68=Tabla Ke, 70=Dholak bass, 71=Dholak ta, 72=Mridangam thom, 73=Mridangam tha, 74=Mridangam nam, 75=Dhol boom, 76=Dhol tilli, 77=Chende, 78=Ghatam, 79=Kanjira, 80=Manjira, 81=Ghungroo, 82=Taali (clap)
+<control> default_path=./
+<global> amp_veltrack=90 loop_mode=one_shot
+<region> sample=percussion/tabla_dha.flac key=60  // Tabla Dha
+<region> sample=percussion/tabla_dhin.flac key=61  // Tabla Dhin
+<region> sample=percussion/tabla_na.flac key=62  // Tabla Na
+<region> sample=percussion/tabla_tin.flac key=63  // Tabla Tin
+<region> sample=percussion/tabla_tun.flac key=64  // Tabla Tun
+<region> sample=percussion/tabla_te.flac key=65  // Tabla Te
+<region> sample=percussion/tabla_ge.flac key=66  // Tabla Ge
+<region> sample=percussion/tabla_ge_slide.flac key=67  // Tabla Ge slide
+<region> sample=percussion/tabla_ke.flac key=68  // Tabla Ke
+<region> sample=percussion/dholak_bass.flac key=70  // Dholak bass
+<region> sample=percussion/dholak_ta.flac key=71  // Dholak ta
+<region> sample=percussion/mridangam_thom.flac key=72  // Mridangam thom
+<region> sample=percussion/mridangam_tha.flac key=73  // Mridangam tha
+<region> sample=percussion/mridangam_nam.flac key=74  // Mridangam nam
+<region> sample=percussion/dhol_boom.flac key=75  // Dhol boom
+<region> sample=percussion/dhol_tilli.flac key=76  // Dhol tilli
+<region> sample=percussion/chende.flac key=77  // Chende
+<region> sample=percussion/ghatam.flac key=78  // Ghatam
+<region> sample=percussion/kanjira.flac key=79  // Kanjira
+<region> sample=percussion/manjira.flac key=80  // Manjira
+<region> sample=percussion/ghungroo.flac key=81  // Ghungroo
+<region> sample=percussion/taali.flac key=82  // Taali (clap)

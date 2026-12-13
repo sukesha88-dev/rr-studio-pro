@@ -1,0 +1,11 @@
+RR Studio Pro build kit
+Copyright (C) 2026 RR Infratech Solutions
+
+RR Studio Pro is built on Ardour (https://ardour.org), which is free software licensed under the
+GNU General Public License, version 2 or later. The scripts, artwork and sound library in this
+repository are released under the same licence (GPL-2.0-or-later), so that RR Studio Pro as a
+whole can be distributed under the GPL. The full licence text is in Ardour's COPYING file, which
+every build includes.
+
+"Ardour" is a trademark of its developers. RR Studio Pro is not made or endorsed by the Ardour
+developers, PreSonus or Fender.

@@ -1,0 +1,20 @@
+// Choir (aah) - RR Studio Pro Indian Sound Library (sampled from RR Studio)
+<control> default_path=./
+<global> ampeg_release=0.25 amp_veltrack=80 loop_mode=no_loop
+<region> sample=choir/C2.flac pitch_keycenter=36 lokey=0 hikey=37
+<region> sample=choir/Ds2.flac pitch_keycenter=39 lokey=38 hikey=40
+<region> sample=choir/Fs2.flac pitch_keycenter=42 lokey=41 hikey=43
+<region> sample=choir/A2.flac pitch_keycenter=45 lokey=44 hikey=46
+<region> sample=choir/C3.flac pitch_keycenter=48 lokey=47 hikey=49
+<region> sample=choir/Ds3.flac pitch_keycenter=51 lokey=50 hikey=52
+<region> sample=choir/Fs3.flac pitch_keycenter=54 lokey=53 hikey=55
+<region> sample=choir/A3.flac pitch_keycenter=57 lokey=56 hikey=58
+<region> sample=choir/C4.flac pitch_keycenter=60 lokey=59 hikey=61
+<region> sample=choir/Ds4.flac pitch_keycenter=63 lokey=62 hikey=64
+<region> sample=choir/Fs4.flac pitch_keycenter=66 lokey=65 hikey=67
+<region> sample=choir/A4.flac pitch_keycenter=69 lokey=68 hikey=70
+<region> sample=choir/C5.flac pitch_keycenter=72 lokey=71 hikey=73
+<region> sample=choir/Ds5.flac pitch_keycenter=75 lokey=74 hikey=76
+<region> sample=choir/Fs5.flac pitch_keycenter=78 lokey=77 hikey=79
+<region> sample=choir/A5.flac pitch_keycenter=81 lokey=80 hikey=82
+<region> sample=choir/C6.flac pitch_keycenter=84 lokey=83 hikey=127

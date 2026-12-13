@@ -1,0 +1,66 @@
+name: Build RR Studio Pro
+
+on:
+  workflow_dispatch:          # "Run workflow" button on GitHub
+  push:
+    tags: ['v*']              # tag a version (v1.0.0) to publish a release
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    name: Check branding applies to Ardour
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash tests/verify-kit.sh
+
+  linux:
+    name: Linux x86_64
+    needs: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo -E bash scripts/build-linux.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RRStudioPro-linux
+          path: dist/*.tar.xz
+
+  windows:
+    name: Windows 64-bit setup.exe
+    needs: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    container: ubuntu:24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache Windows dependency stack
+        uses: actions/cache@v4
+        with:
+          path: /home/ardour/win-stack-w64
+          key: win-stack-w64-${{ hashFiles('rrkit.conf') }}
+      - run: bash scripts/build-windows.sh
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RRStudioPro-windows
+          path: dist/*Setup.exe
+
+  release:
+    name: Publish release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [linux, windows]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: dist, merge-multiple: true }
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          body: |
+            RR Studio Pro by RR Infratech Solutions.
+            Free software built on Ardour (GPL-2.0-or-later). Source code: this repository and https://github.com/Ardour/ardour
