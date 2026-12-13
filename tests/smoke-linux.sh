@@ -26,11 +26,11 @@ LUA=$(ls "$B" | grep -E -- '-lua$' | head -n1); [ -n "$LUA" ] || { echo "lua too
 echo "=== headless session test ($LUA)"
 RR_SESSION_DIR="$T/session" "$B/$LUA" "$KIT/tests/smoke.lua" 2>&1 | tee "$T/lua.txt" || true
 grep -q "SMOKE OK" "$T/lua.txt" || { echo "headless session test failed"; exit 1; }
-echo "=== export"; "$B/$EXP" -o "$T/out.wav" "$T/session" rrtest || echo "(tool exited with code $? after its work)"
-python3 - "$T/out.wav" <<'P'
-import sys, wave
-w = wave.open(sys.argv[1]); n = w.getnframes() / w.getframerate()
-print(f"export ok: {w.getnchannels()} ch, {w.getframerate()} Hz, {n:.1f} s")
-assert w.getnchannels() == 2 and 1.5 < n < 3
+echo "=== exported file (written by the session above)"
+python3 - "$T/session/rr-export" <<'P'
+import glob, sys, wave
+f = glob.glob(sys.argv[1] + '/*.wav'); assert f, 'no exported WAV file'
+w = wave.open(f[0]); n = w.getnframes() / w.getframerate()
+print(f"export ok: {f[0].split('/')[-1]}: {w.getnchannels()} ch, {w.getframerate()} Hz, {n:.1f} s"); assert w.getnchannels() == 2 and 1.5 < n < 3
 P
 echo "=== smoke test passed"

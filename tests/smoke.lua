@@ -34,5 +34,14 @@ end
 -- give the session a 2-second range so the export tool has something to render
 Session:set_session_extents (Temporal.timepos_t (0), Temporal.timepos_t (Session:nominal_sample_rate () * 2))
 Session:save_state ("", false, false, false, false, false)
+-- export through Ardour's own export engine (same as Session > Export), preset "WAV @ session-rate"
+local ex = Session:simple_export ()
+ex:set_preset ("75969a1c-3133-4694-864b-a1fa50e43348")
+ex:set_folder (os.getenv ("RR_SESSION_DIR") .. "/rr-export")
+ex:set_name ("rr_smoke")
+ex:set_range (0, Session:nominal_sample_rate () * 2)
+assert (ex:check_outputs (), "export: no outputs to export")
+assert (ex:run_export (), "export failed")
+print ("export ok")
 print ("SMOKE OK")
 close_session ()

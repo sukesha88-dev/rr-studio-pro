@@ -29,11 +29,12 @@ echo "=== new session"
 echo "=== headless session test"
 RR_SESSION_DIR="$(W "$T/session")" "$LUA" "$(W "$KIT/tests/smoke.lua")" 2>&1 | tee "$T/lua.txt" || true
 grep -q "SMOKE OK" "$T/lua.txt" || { echo "headless session test failed"; exit 1; }
-echo "=== export"; "$EXP" -o "$(W "$T/out.wav")" "$(W "$T/session")" rrtest || echo "(tool exited with code $? after its work)"
-python3 - "$T/out.wav" <<'P'
-import sys, wave
-w = wave.open(sys.argv[1]); n = w.getnframes() / w.getframerate()
-print(f"export ok: {w.getnchannels()} ch, {w.getframerate()} Hz, {n:.1f} s"); assert w.getnchannels() == 2 and 1.5 < n < 3
+echo "=== exported file (written by the session above)"
+python3 - "$T/session/rr-export" <<'P'
+import glob, sys, wave
+f = glob.glob(sys.argv[1] + '/*.wav'); assert f, 'no exported WAV file'
+w = wave.open(f[0]); n = w.getnframes() / w.getframerate()
+print(f"export ok: {f[0].split('/')[-1]}: {w.getnchannels()} ch, {w.getframerate()} Hz, {n:.1f} s"); assert w.getnchannels() == 2 and 1.5 < n < 3
 P
 echo "=== start the studio through the RR launcher (window cannot be seen on the build server)"
 "$R/RR Studio Pro.exe" & sleep 25
