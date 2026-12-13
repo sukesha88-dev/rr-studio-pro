@@ -65,7 +65,8 @@ Samples cover C2â€“C6 (one every 3 semitones). Each sampled note lasts about 3â€
 - `branding/`: logo, app icons (PNG, ICO, ICNS), splash screens
 - `scripts/rrpatch.py`: applies name, artwork, theme, shortcuts and installer changes, and stops with
   an error if Ardour's source has changed in a way it doesn't expect
-- `scripts/build-linux.sh`, `scripts/build-windows.sh`: full builds
+- `scripts/build-linux.sh`: Linux build (Ubuntu 24.04)
+- `scripts/build-windows.sh`, `scripts/package-windows.sh`, `installer/`, `launcher/`: Windows build with MSYS2, RR launcher and Setup.exe
 - `scripts/fetch-plugins.sh`: downloads the Sound Pack plugins from their official releases
 - `sounds/indian/`: RR Sound Library: 13 Indian instruments + violin, cello, flute, choir (17 SFZ instruments, 294 FLAC samples, 29 MB)
 - `tests/verify-kit.sh`: 38 quick checks that run before every build

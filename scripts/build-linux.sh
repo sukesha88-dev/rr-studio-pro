@@ -12,16 +12,22 @@ echo "=== Installing build dependencies"
 . /etc/os-release
 printf 'deb-src http://archive.ubuntu.com/ubuntu %s main universe\ndeb-src http://archive.ubuntu.com/ubuntu %s-updates main universe\n' "$VERSION_CODENAME" "$VERSION_CODENAME" > /etc/apt/sources.list.d/rr-deb-src.list
 apt-get update -qq
-DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq ardour
-DEBIAN_FRONTEND=noninteractive apt-get install -y -qq git python3 libboost-dev libarchive-dev \
-	libwebsockets-dev libusb-1.0-0-dev libcppunit-dev liblo-dev libtag1-dev libpangomm-1.4-dev \
-	libcwiid-dev libsuil-dev liblilv-dev libsratom-dev libserd-dev libsord-dev lv2-dev \
-	libvamp-hostsdk3v5 vamp-plugin-sdk librubberband-dev libaubio-dev libsamplerate0-dev \
-	libsndfile1-dev libfftw3-dev libjack-jackd2-dev libasound2-dev libpulse-dev xz-utils || true
+DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq ardour || true
+# every library Ardour 9 checks for (from its wscripts); names that don't exist on this release are skipped
+PKGS="build-essential git python3 pkg-config gettext xz-utils libboost-dev libglib2.0-dev libglibmm-2.4-dev
+ libatk1.0-dev libatkmm-1.6-dev libpango1.0-dev libpangomm-1.4-dev libcairo2-dev libcairomm-1.0-dev libgdk-pixbuf-2.0-dev
+ libfontconfig1-dev libfreetype6-dev libharfbuzz-dev libx11-dev libxext-dev libxi-dev libxrandr-dev libxinerama-dev
+ libsndfile1-dev libflac-dev libogg-dev libsamplerate0-dev libcurl4-openssl-dev libarchive-dev liblo-dev libtag1-dev
+ vamp-plugin-sdk librubberband-dev libasound2-dev libjack-jackd2-dev libpulse-dev libusb-1.0-0-dev libhidapi-dev
+ libdbus-1-dev libudev-dev libwebsockets-dev libxml2-dev liblilv-dev libserd-dev libsord-dev libsratom-dev lv2-dev
+ libsuil-dev liblrdf0-dev libaubio-dev libfftw3-dev libfluidsynth-dev libpng-dev libjpeg-dev libreadline-dev
+ libcppunit-dev libsigc++-2.0-dev libsoundtouch-dev libltc-dev libcwiid-dev libbluetooth-dev"
+AVAIL=""; for p in $PKGS; do apt-cache show "$p" > /dev/null 2>&1 && AVAIL="$AVAIL $p" || echo "  (not on this release: $p)"; done
+DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends $AVAIL
 
 "$KIT/scripts/apply-branding.sh" "$SRC"
 cd "$SRC"
-./waf configure --program-name="$PROGRAM_NAME" --optimize --no-phone-home --freedesktop --ptformat \
+./waf configure --program-name="$PROGRAM_NAME" --cxx17 --optimize --no-phone-home --freedesktop --ptformat \
 	--with-backends=jack,alsa,pulseaudio,dummy --prefix=/opt/$PROGRAM_NAME
 ./waf -j"$(nproc)"
 ./waf i18n || true
