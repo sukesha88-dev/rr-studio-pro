@@ -34,6 +34,14 @@ VIAddVersionKey "LegalCopyright" "RR Infratech Solutions. Free software built on
 !insertmacro MUI_UNPAGE_INSTFILES
 !insertmacro MUI_LANGUAGE "English"
 
+; a 64-bit program: use the 64-bit registry (otherwise Windows redirects to WOW6432Node)
+Function .onInit
+  SetRegView 64
+FunctionEnd
+Function un.onInit
+  SetRegView 64
+FunctionEnd
+
 Section "RR Studio Pro (required)" SecMain
   SectionIn RO
   SetOutPath "$INSTDIR"

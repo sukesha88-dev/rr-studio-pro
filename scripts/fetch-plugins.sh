@@ -26,7 +26,7 @@ while IFS='#' read -r name repo patterns lic; do
 	curl -fsSL "${AUTH[@]}" "$API/$repo/releases/latest" -o "$OUT/tmp/rel.json" || { echo "!!! release info unavailable"; fail=$((fail+1)); continue; }
 	url=$(python3 - "$OUT/tmp/rel.json" "$patterns" <<'P'
 import json, re, sys
-d = json.load(open(sys.argv[1])); assets = d.get('assets', [])
+d = json.load(open(sys.argv[1], encoding='utf-8')); assets = d.get('assets', [])
 for pat in sys.argv[2].split(';'):
     hit = [a['browser_download_url'] for a in assets if re.search(pat, a['name'], re.I)]
     if hit:
@@ -34,11 +34,11 @@ for pat in sys.argv[2].split(';'):
 else:
     sys.stderr.write('    available files: ' + ', '.join(a['name'] for a in assets) + '\n')
 P
-)
+) || url=""   # one plugin's problem must never stop the others
 	if [ -z "$url" ]; then echo "!!! no Windows release file matched for $name"; fail=$((fail+1)); continue; fi
 	f="$OUT/tmp/$(basename "$url")"
-	curl -fsSL -o "$f" "$url"
-	d="$OUT/tmp/x-$(basename "$repo")"; rm -rf "$d"; mkdir -p "$d"; unzip -q -o "$f" -d "$d"
+	curl -fsSL -o "$f" "$url" || { echo "!!! download failed"; fail=$((fail+1)); continue; }
+	d="$OUT/tmp/x-$(basename "$repo")"; rm -rf "$d"; mkdir -p "$d"; unzip -q -o "$f" -d "$d" || { echo "!!! could not unpack"; fail=$((fail+1)); continue; }
 	n3=$(find "$d" -name '*.vst3' -prune | wc -l); n2=$(find "$d" -type d -name '*.lv2' -prune | wc -l)
 	find "$d" -name '*.vst3' -prune -exec cp -r {} "$OUT/vst3/" \;
 	find "$d" -type d -name '*.lv2' -prune -exec cp -r {} "$OUT/lv2/" \;
